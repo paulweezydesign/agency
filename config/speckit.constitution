@@ -1,0 +1,50 @@
+# Speckit Constitution
+
+version: 1.0.0
+
+principles:
+  - Single source of truth for specs
+  - Test-first development (TDD)
+  - Minimal diffs, small, surgical changes
+  - Reproducible, deterministic builds
+  - Explicit interfaces, implicit nothing
+
+structure:
+  spec_dir: ./specs
+  tests_dir: ./tests
+  src_dir: ./src
+  docs_dir: ./docs
+  workflows_dir: ./.github/workflows
+
+workflows:
+  - name: spec-to-tests
+    trigger: on-spec-change
+    actions:
+      - validate spec schema
+      - generate/update tests from spec
+      - open PR with minimal diffs
+  - name: tests-to-impl
+    trigger: on-failing-tests
+    actions:
+      - prioritize smallest change to make tests pass
+      - update docs when user-facing behavior changes
+
+conventions:
+  specs:
+    format: md|yaml
+    naming: kebab-case
+  code:
+    style: project linter
+    coverage: 
+      threshold: 80
+      gate: warn
+
+review:
+  - require: codeowner-approval for spec changes
+  - require: green tests
+  - prefer: smaller PRs
+
+ownership:
+  product: team
+  qa: team
+  docs: team

@@ -1,0 +1,148 @@
+openapi: 3.0.3
+info:
+  title: AgencyOS Minimal API
+  version: 0.1.0
+servers:
+  - url: http://localhost:3000
+paths:
+  /tenants:
+    post:
+      summary: Create tenant
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name: { type: string }
+      responses:
+        '201': { description: Created }
+  /workspaces:
+    post:
+      summary: Create workspace
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                tenantId: { type: string }
+                name: { type: string }
+      responses:
+        '201': { description: Created }
+    get:
+      summary: List user workspaces
+      parameters:
+        - in: query
+          name: userId
+          schema: { type: string }
+      responses:
+        '200': { description: OK }
+  /auth/login:
+    post:
+      summary: Login (placeholder)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email: { type: string }
+                password: { type: string }
+      responses:
+        '200': { description: OK }
+  /projects:
+    post:
+      summary: Create project
+      parameters:
+        - in: header
+          name: x-user-id
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                tenantId: { type: string }
+                name: { type: string }
+      responses:
+        '201': { description: Created }
+  /projects/{id}/tasks:
+    get:
+      summary: List tasks
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        '200': { description: OK }
+    post:
+      summary: Add task
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title: { type: string }
+      responses:
+        '201': { description: Created }
+  /projects/{id}/budget:
+    get:
+      summary: Get budget
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        '200': { description: OK }
+    post:
+      summary: Set budget
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                planned: { type: integer }
+                alerts:
+                  type: array
+                  items: { type: integer }
+      responses:
+        '204': { description: No Content }
+    patch:
+      summary: Record spend
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                amount: { type: integer }
+      responses:
+        '200': { description: OK }

@@ -1,0 +1,59 @@
+# Speckit Specify
+
+product: AgencyOS
+version: 0.1.0
+sources:
+  - ./spec.txt
+  - ./tech_spec.md
+
+in_scope_features:
+  - F-001
+  - F-002
+  - F-004
+  - F-005
+  - F-006
+  - F-007
+  - F-008
+  - F-009
+  - F-010
+  - F-011
+  - F-012
+  - F-014
+  - F-015
+  - F-016
+  - F-017
+  - F-018
+  - F-019
+  - F-020
+  - F-021
+  - F-022
+  - F-023
+  - F-024
+  - F-025
+
+quality_gates:
+  coverage: 80
+  api_p95_ms: 300
+  tti_p95_s: 2.5
+
+workflows:
+  client_onboarding:
+    acceptance:
+      - proposal_lt_24h
+      - esign_lt_2h_after_approval
+      - deposit_before_activation
+  design_review:
+    acceptance:
+      - figma_embed_with_comments
+      - version_compare
+      - approval_sla_tracking
+
+dependencies:
+  F-016: [F-005]
+  F-017: [F-011]
+  F-020: [F-012, F-009]
+
+compliance:
+  - SOC2
+  - GDPR
+  - CCPA

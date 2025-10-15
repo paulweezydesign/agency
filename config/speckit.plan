@@ -1,0 +1,86 @@
+# Speckit Plan
+
+product: AgencyOS
+version: 0.1.0
+strategy:
+  goals:
+    - Ship MVP with core agency workflows and meet quality gates
+    - Minimize scope creep via explicit acceptance criteria
+  quality_gates_ref: ./config/speckit.specify
+
+milestones:
+  - id: M1
+    name: Tenancy & RBAC
+    features: [F-001, F-002]
+    acceptance:
+      - tenant_isolation_100pct
+      - auth_p95_lt_500ms
+  - id: M2
+    name: Project Core
+    features: [F-004, F-011, F-012]
+    acceptance:
+      - dashboard_tti_p95_lt_2_5s
+      - budget_alerts_80_100_120
+  - id: M3
+    name: Design Review
+    features: [F-005, F-016, F-019]
+    acceptance:
+      - figma_embeds_with_comments
+      - approval_sla_tracking
+  - id: M4
+    name: Invoicing
+    features: [F-009, F-020]
+    acceptance:
+      - stripe_payments_ok
+      - invoices_lt_30s
+
+sprints:
+  - num: 1
+    focus: M1
+    deliverables:
+      - RLS schema + tenancy services
+      - Role matrix + guards
+      - E2E auth tests
+  - num: 2
+    focus: M2
+    deliverables:
+      - Project entities + tasks + sprint board
+      - Budget tracking + alerts
+      - API + UI tests
+  - num: 3
+    focus: M3
+    deliverables:
+      - Figma integration
+      - Annotations + approvals
+      - Notification engine
+  - num: 4
+    focus: M4
+    deliverables:
+      - Stripe integration
+      - Invoice generator + webhooks
+      - Accounting sync stub
+
+dependencies:
+  F-016: [F-005]
+  F-017: [F-011]
+  F-020: [F-012, F-009]
+
+workstreams:
+  backend: NestJS, Prisma, RLS, queues
+  frontend: Next.js, TanStack Query, Tailwind
+  integrations: Figma, Stripe, GitHub, Slack
+  devops: CI/CD, IaC, observability
+
+tdd:
+  policy:
+    - write_failing_tests_first
+    - smallest_change_to_pass
+    - refactor_after_green
+  coverage_min: 80
+
+risks:
+  - third_party_rate_limits
+  - scope_creep
+mitigations:
+  - circuit_breakers_and_retries
+  - enforce_acceptance_criteria

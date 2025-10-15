@@ -1,0 +1,106 @@
+# Speckit Impliment (implementation blueprint)
+product: AgencyOS
+version: 0.1.0
+sources:
+  - ./config/speckit.constitution
+  - ./config/speckit.specify
+  - ./config/speckit.plan
+  - ./config/speckit.tasks
+
+repo_structure_plan:
+  src/: services, modules, entities (no files created yet)
+  tests/: unit, integration, e2e
+  docs/: architecture, api
+  scripts/: tooling
+
+implementation_order:
+  - M1: [F-001, F-002]
+  - M2: [F-004, F-011, F-012]
+  - M3: [F-005, F-016, F-019]
+  - M4: [F-009, F-020]
+
+components:
+  tenancy_rbac:
+    features: [F-001, F-002]
+    entities: [Tenant, Workspace, User, Role, UserRole, ProjectMembership]
+    services: [TenancyService, AuthService, RbacService]
+    endpoints:
+      - POST /tenants
+      - GET /workspaces
+      - POST /auth/login
+      - GET /projects/:id/permissions
+    acceptance:
+      - tenant_isolation_100pct
+      - auth_p95_lt_500ms
+  project_core:
+    features: [F-004, F-011, F-012]
+    entities: [Project, Milestone, Task, Sprint, Budget, BudgetAlert]
+    services: [ProjectService, TaskService, SprintService, BudgetService]
+    endpoints:
+      - CRUD /projects
+      - CRUD /projects/:id/tasks
+      - GET /projects/:id/budget
+    acceptance:
+      - dashboard_tti_p95_lt_2_5s
+      - budget_alerts_80_100_120
+  design_review:
+    features: [F-005, F-016, F-019]
+    entities: [DesignAsset, Annotation, Review, Approval]
+    services: [FigmaService, AnnotationService, NotificationService]
+    endpoints:
+      - POST /designs/import (figma)
+      - CRUD /designs/:id/annotations
+      - POST /designs/:id/approve
+    acceptance:
+      - figma_embeds_with_comments
+      - approval_sla_tracking
+  invoicing:
+    features: [F-009, F-020]
+    entities: [Invoice, Payment, Product, WebhookEvent]
+    services: [StripeService, InvoiceService, AccountingSyncService]
+    endpoints:
+      - POST /billing/checkout
+      - POST /billing/webhooks/stripe
+      - GET /projects/:id/invoices
+    acceptance:
+      - stripe_payments_ok
+      - invoices_lt_30s
+
+testing_strategy:
+  unit:
+    - services: all services above
+  integration:
+    - endpoints by component
+  e2e:
+    - client_onboarding_flow
+    - design_review_to_approval
+    - milestone_to_invoice
+
+non_functional:
+  performance:
+    api_p95_ms: 300
+    tti_p95_s: 2.5
+  security:
+    - mfa_for_admins
+    - audit_logging
+  compliance: [SOC2, GDPR, CCPA]
+
+env_vars_required:
+  - DATABASE_URL
+  - REDIS_URL
+  - FIGMA_CLIENT_ID
+  - FIGMA_CLIENT_SECRET
+  - STRIPE_SECRET_KEY
+  - STRIPE_WEBHOOK_SECRET
+
+migration_plan:
+  - 001_init_tenancy_rbac
+  - 002_project_core
+  - 003_design_review
+  - 004_billing_invoicing
+
+definition_of_done:
+  - tests_green_and_coverage_ge_80
+  - acceptance_criteria_met
+  - docs_updated (api + architecture)
+  - feature_flags_in_place_for_risky_changes

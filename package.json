@@ -1,0 +1,29 @@
+{
+  "name": "agency-os-agency",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p config/tsconfig.json",
+    "pretest": "npm run build",
+    "test": "node --test",
+    "test:coverage": "node --test --experimental-test-coverage",
+    "start": "node dist/server.js",
+    "docker:build": "docker build -t agencyos:dev .",
+    "docker:run": "docker run -p 3000:3000 --env-file .env agencyos:dev",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev --name init",
+    "prisma:push": "prisma db push",
+    "seed": "node scripts/seed.js",
+    "lint": "echo 'Linting placeholder'",
+    "typecheck": "tsc --noEmit -p config/tsconfig.json"
+  },
+  "dependencies": {
+    "@prisma/client": "^5.20.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3",
+    "@types/node": "^20.11.30",
+    "prisma": "^5.20.0"
+  }
+}

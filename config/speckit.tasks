@@ -1,0 +1,138 @@
+# Speckit Tasks
+version: 0.1.0
+source_refs:
+  - ./config/speckit.specify
+  - ./config/speckit.plan
+
+backlog:
+  - id: T-001
+    title: Setup Postgres RLS and tenant schema
+    feature: F-001
+    type: backend
+    estimate: 3d
+    status: todo
+    acceptance: [tenant_isolation_100pct, workspace_switch_lt_2s]
+  - id: T-002
+    title: Tenant service + workspace guards
+    feature: F-001
+    type: backend
+    estimate: 2d
+    status: todo
+    depends_on: [T-001]
+  - id: T-003
+    title: Role matrix (11 roles) and RBAC policy
+    feature: F-002
+    type: backend
+    estimate: 2d
+    status: todo
+  - id: T-004
+    title: RBAC middleware + project-level overrides
+    feature: F-002
+    type: backend
+    estimate: 2d
+    status: todo
+    depends_on: [T-003]
+  - id: T-005
+    title: E2E auth tests (MFA, session, audit)
+    feature: F-002
+    type: testing
+    estimate: 1d
+    status: todo
+    depends_on: [T-003, T-004]
+  - id: T-006
+    title: Project entities, milestones, relations
+    feature: F-004
+    type: backend
+    estimate: 2d
+    status: todo
+  - id: T-007
+    title: Task board API (sprints, burndown)
+    feature: F-011
+    type: backend
+    estimate: 2d
+    status: todo
+    depends_on: [T-006]
+  - id: T-008
+    title: Budget tracking + 80/100/120 alerts
+    feature: F-012
+    type: backend
+    estimate: 2d
+    status: todo
+    depends_on: [T-006]
+  - id: T-009
+    title: Dashboard perf tuning (TTI p95 <2.5s)
+    feature: non-functional
+    type: perf
+    estimate: 1d
+    status: todo
+    depends_on: [T-006, T-007, T-008]
+  - id: T-010
+    title: Figma OAuth and file embed
+    feature: [F-016, F-005]
+    type: integration
+    estimate: 2d
+    status: todo
+  - id: T-011
+    title: Annotation model + API + UI
+    feature: F-005
+    type: fullstack
+    estimate: 2d
+    status: todo
+    depends_on: [T-010]
+  - id: T-012
+    title: Approval workflow + SLA tracking + Slack notif
+    feature: [F-005, F-019]
+    type: fullstack
+    estimate: 2d
+    status: todo
+    depends_on: [T-011]
+  - id: T-013
+    title: Stripe setup (products, webhooks)
+    feature: F-009
+    type: integration
+    estimate: 2d
+    status: todo
+  - id: T-014
+    title: Invoice generator and payment tracking
+    feature: F-020
+    type: backend
+    estimate: 2d
+    status: todo
+    depends_on: [T-013]
+  - id: T-015
+    title: Accounting sync stub (QuickBooks)
+    feature: F-020
+    type: integration
+    estimate: 1d
+    status: todo
+    depends_on: [T-014]
+  - id: T-016
+    title: Notification engine (email, Slack)
+    feature: F-019
+    type: backend
+    estimate: 1d
+    status: todo
+  - id: T-017
+    title: CI/CD pipeline skeleton + coverage gate 80%
+    feature: tdd
+    type: devops
+    estimate: 1d
+    status: todo
+  - id: T-018
+    title: Observability baseline (Sentry, DataDog)
+    feature: ops
+    type: devops
+    estimate: 1d
+    status: todo
+  - id: T-019
+    title: Seed data scripts for dev environments
+    feature: tooling
+    type: devex
+    estimate: 0.5d
+    status: todo
+  - id: T-020
+    title: Feature flags for risky changes
+    feature: ops
+    type: devops
+    estimate: 0.5d
+    status: todo
